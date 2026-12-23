@@ -35,11 +35,42 @@
     ],
     "rewrites": [
       {
+        "source": "/mcp",
+        "function": { "functionId": "mcp", "region": "us-central1" }
+      },
+      {
+        "source": "/oauth/register",
+        "function": { "functionId": "mcp", "region": "us-central1" }
+      },
+      {
+        "source": "/oauth/token",
+        "function": { "functionId": "mcp", "region": "us-central1" }
+      },
+      {
+        "source": "/.well-known/oauth-authorization-server",
+        "function": { "functionId": "mcp", "region": "us-central1" }
+      },
+      {
+        "source": "/.well-known/oauth-protected-resource",
+        "function": { "functionId": "mcp", "region": "us-central1" }
+      },
+      {
+        "source": "/.well-known/oauth-protected-resource/mcp",
+        "function": { "functionId": "mcp", "region": "us-central1" }
+      },
+      {
         "source": "**",
         "destination": "/index.html"
       }
     ],
     "headers": [
+      {
+        "source": "/oauth/authorize",
+        "headers": [
+          { "key": "X-Frame-Options", "value": "DENY" },
+          { "key": "Content-Security-Policy", "value": "frame-ancestors 'none'" }
+        ]
+      },
       {
         "source": "/index.html",
         "headers": [

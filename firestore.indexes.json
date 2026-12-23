@@ -17,5 +17,9 @@
       ]
     }
   ],
-  "fieldOverrides": []
+  "fieldOverrides": [
+    { "collectionGroup": "oauthCodes", "fieldPath": "expiresAt", "ttl": true, "indexes": [] },
+    { "collectionGroup": "oauthGrants", "fieldPath": "expiresAt", "ttl": true, "indexes": [] },
+    { "collectionGroup": "oauthAccess", "fieldPath": "expiresAt", "ttl": true, "indexes": [] }
+  ]
 }

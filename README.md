@@ -245,3 +245,22 @@ Tracked here so they don't get lost:
 ## License
 
 See [LICENSE](LICENSE).
+
+## Claude connector (MCP)
+
+A read-only [MCP](https://modelcontextprotocol.io) server lets Claude search and
+read your recipes. It ships with the normal deploy.
+
+**Connect:** in Claude, go to Settings → Connectors → Add custom connector and
+enter `https://marksrecipebook.web.app/mcp`. Sign in to the app when asked and
+press **Allow**. Disconnect any time from the app's account page (`/account`).
+
+**Tools:** `search_recipes`, `get_recipe`, `list_chapters`. None of them write.
+
+**Sign-in:** OAuth 2.1 with PKCE, served by the `mcp` Cloud Function. Only
+Claude's callback and loopback redirect URIs are accepted. Access tokens last
+one hour; refresh tokens rotate and lapse after 90 days without use. Only token
+hashes are stored.
+
+If the app is served from a different domain, set `PUBLIC_ORIGIN` in
+`functions/.env`.

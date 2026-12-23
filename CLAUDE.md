@@ -185,6 +185,9 @@ Merge and dedupe by recipe id. This logic lives in `web/src/lib/queryRecipes.ts`
 | Share single recipe with user | `functions/src/shareRecipe.ts` (resolves email → uid, appends to `sharedWith`) |
 | Auto-share grant / revoke | `functions/src/autoShare.ts` — writes/deletes `autoShares/{ownerId}_{granteeUid}` |
 | Auto-share management UI | `web/src/routes/settings/sharing.tsx` |
+| MCP connector: OAuth server | `functions/src/mcp/oauth.ts` (endpoints in `mcp/http.ts`) |
+| MCP connector: read-only tools | `functions/src/mcp/server.ts`; access checks in `mcp/recipes.ts` — **keep in step with `firestore.rules`** |
+| MCP consent page / disconnect UI | `web/src/routes/AuthorizeConnector.tsx`, `web/src/components/ConnectedApps.tsx` |
 | Chapter list (users.categories) + CRUD | `web/src/lib/categories.ts` — `useChapters`, `addChapter`, `renameChapter` (batches recipe updates), `deleteChapter`, `moveChapter` |
 | Chapter management UI | `web/src/routes/Chapters.tsx` |
 | PWA manifest + service worker config | `web/vite.config.ts` (vite-plugin-pwa `manifest` and `workbox` options) |
