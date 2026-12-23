@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate } from "react-router";
 import { useAuth } from "../lib/useAuth";
 import { readKeepAwake, writeKeepAwake } from "../lib/keepAwake";
 import { Icon } from "../components/ui";
+import { ConnectedApps } from "../components/ConnectedApps";
 import type { IconName } from "../components/ui";
 
 /**
@@ -96,6 +97,8 @@ export function Account() {
           label="Sharing settings"
         />
       </SettingsSection>
+
+      <ConnectedApps />
 
       <SettingsSection label="Display">
         <SettingsToggleRow

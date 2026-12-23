@@ -12,3 +12,5 @@ export {
   cleanupRecipePhotoOnDelete,
   cleanupRecipePhotoOnUpdate,
 } from "./photoCleanup";
+export {mcp} from "./mcp/http";
+export {approveConnector, listConnectors, revokeConnector} from "./mcp/connector";

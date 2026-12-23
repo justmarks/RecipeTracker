@@ -16,6 +16,7 @@ import { MealPlanDetail } from "./routes/MealPlanDetail";
 import { GroceryList } from "./routes/GroceryList";
 import { Sharing } from "./routes/Sharing";
 import { Account } from "./routes/Account";
+import { AuthorizeConnector } from "./routes/AuthorizeConnector";
 
 /**
  * Top-level routing + auth gate.
@@ -55,6 +56,8 @@ export function App() {
     <>
       <PageViewTracker />
       <Routes>
+        {/* OAuth consent — deliberately outside the app shell. */}
+        <Route path="/oauth/authorize" element={<AuthorizeConnector />} />
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/recipes/new" element={<NewRecipe />} />
@@ -114,5 +117,6 @@ function routeTemplate(path: string): string {
   if (path === "/tags") return "/tags";
   if (path === "/settings/sharing") return "/settings/sharing";
   if (path === "/account") return "/account";
+  if (path === "/oauth/authorize") return "/oauth/authorize";
   return path;
 }

@@ -147,7 +147,13 @@ export default defineConfig({
         // links work offline. Skip Firebase Auth's iframe handler and
         // any /api/* paths — they must always hit the network.
         navigateFallback: "/index.html",
-        navigateFallbackDenylist: [/^\/__\/auth/, /^\/api\//],
+        navigateFallbackDenylist: [
+          /^\/__\/auth/,
+          /^\/api\//,
+          // MCP connector endpoints are served by a Cloud Function.
+          /^\/mcp/,
+          /^\/\.well-known\//,
+        ],
         // Bump the precache size budget so the variable Newsreader
         // and Manrope font files fit comfortably in the app shell.
         // Without this Workbox refuses to precache files > 2 MiB.
