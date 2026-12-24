@@ -262,5 +262,7 @@ Claude's callback and loopback redirect URIs are accepted. Access tokens last
 one hour; refresh tokens rotate and lapse after 90 days without use. Only token
 hashes are stored.
 
-If the app is served from a different domain, set `PUBLIC_ORIGIN` in
-`functions/.env`.
+The consent page is served from `marksrecipebook.firebaseapp.com`, the Firebase
+Auth domain, because redirect sign-in fails on other hosts. If your domains
+differ, set `PUBLIC_ORIGIN` (the connector URL) and `CONSENT_ORIGIN` (the Auth
+domain) in `functions/.env`.

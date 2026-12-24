@@ -38,6 +38,19 @@ export function publicOrigin(): string {
   return process.env.PUBLIC_ORIGIN || "https://marksrecipebook.web.app";
 }
 
+/**
+ * The consent page must be served from the Firebase Auth domain
+ * (VITE_FIREBASE_AUTH_DOMAIN). On any other host, browsers that partition
+ * third-party storage lose the signInWithRedirect result and the user lands
+ * back on the sign-in screen.
+ *
+ * @return {string} the origin that serves /oauth/authorize.
+ */
+export function consentOrigin(): string {
+  return process.env.CONSENT_ORIGIN || process.env.PUBLIC_ORIGIN ||
+    "https://marksrecipebook.firebaseapp.com";
+}
+
 const sha256 = (value: string, encoding: "hex" | "base64url" = "hex") =>
   createHash("sha256").update(value).digest(encoding);
 const randomToken = () => randomBytes(32).toString("base64url");

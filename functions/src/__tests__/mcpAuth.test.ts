@@ -16,7 +16,7 @@ vi.mock("firebase-admin/firestore", () => ({
   }),
 }));
 
-import {decodeClient, isAllowedRedirect, redirectMatches, registerClient} from "../mcp/oauth";
+import {consentOrigin, decodeClient, isAllowedRedirect, redirectMatches, registerClient} from "../mcp/oauth";
 import {getRecipe} from "../mcp/recipes";
 
 const CLAUDE = "https://claude.ai/api/mcp/auth_callback";
@@ -49,6 +49,12 @@ describe("redirect URIs", () => {
       .toString("base64url");
     expect(() => decodeClient(forged)).toThrow("Unknown client.");
     expect(() => registerClient({redirect_uris: ["https://evil.example"]})).toThrow();
+  });
+});
+
+describe("consent page", () => {
+  it("is served from the Firebase Auth domain by default", () => {
+    expect(consentOrigin()).toBe("https://marksrecipebook.firebaseapp.com");
   });
 });
 

@@ -9,7 +9,7 @@ import type {Request} from "firebase-functions/https";
 import {logger} from "firebase-functions";
 import {getApps, initializeApp} from "firebase-admin/app";
 import {StreamableHTTPServerTransport} from "@modelcontextprotocol/sdk/server/streamableHttp.js";
-import {exchangeToken, OAuthError, publicOrigin, registerClient, SCOPE, verifyAccessToken} from "./oauth";
+import {consentOrigin, exchangeToken, OAuthError, publicOrigin, registerClient, SCOPE, verifyAccessToken} from "./oauth";
 import {buildServer} from "./server";
 
 if (getApps().length === 0) initializeApp();
@@ -38,7 +38,7 @@ async function handle(req: Request, res: Response): Promise<void> {
   if (path === "/.well-known/oauth-authorization-server") {
     res.json({
       issuer: origin,
-      authorization_endpoint: `${origin}/oauth/authorize`,
+      authorization_endpoint: `${consentOrigin()}/oauth/authorize`,
       token_endpoint: `${origin}/oauth/token`,
       registration_endpoint: `${origin}/oauth/register`,
       scopes_supported: [SCOPE, "offline_access"],
